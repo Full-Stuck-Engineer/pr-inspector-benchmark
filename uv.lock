@@ -264,7 +264,7 @@ wheels = [
 [[package]]
 name = "pr-inspector"
 version = "0.1.0"
-source = { git = "https://github.com/Full-Stuck-Engineer/pr-inspector?branch=phase%2F01-diff-cli#44df529aad3553b3be84adb4a0a2a71cf0cc2b76" }
+source = { git = "https://github.com/Full-Stuck-Engineer/pr-inspector?branch=phase%2F01-diff-cli#b019402ff5921e1ed18d842f3c4886e72d1fd653" }
 dependencies = [
     { name = "openai" },
     { name = "pydantic" },

@@ -123,18 +123,17 @@ class FakeEndpoint:
         return build_reviewer(settings)
 
 
-def test_a_fenced_reply_costs_one_retry():
-    # The SDK parses the reply itself and raises on the fence before pr-inspector's own
-    # fence handling runs, so pr-inspector treats it as a schema violation and retries.
-    # If pr-inspector starts parsing fences directly, this sees one request and fails:
-    # update it then, because run files from before and after are not comparable.
+def test_a_fenced_reply_is_parsed_with_one_request():
+    # pr-inspector parses a fenced reply itself (#50), so it takes one request. Before that fix
+    # the SDK rejected the fence first and the reply cost a retry; benchmark runs from before
+    # the bump to b019402 are therefore not comparable on fenced cases.
     fenced = "```json\n" + json.dumps(REVIEW) + "\n```"
-    with FakeEndpoint(fenced, json.dumps(REVIEW)) as endpoint:
+    with FakeEndpoint(fenced) as endpoint:
         outcome, _ = endpoint.reviewer().review(make_case())
 
     assert outcome.risk_level is RiskLevel.HIGH
     assert [issue.line_number for issue in outcome.issues] == [11]
-    assert len(endpoint.requests) == 2
+    assert len(endpoint.requests) == 1
 
 
 def test_an_empty_reply_is_retried_once():
